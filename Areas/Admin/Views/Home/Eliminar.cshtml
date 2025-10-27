@@ -1,0 +1,29 @@
+﻿@model Unidad_3___Actividad.Areas.Admin.Models.EliminarAdminViewModel
+
+@{
+    Layout = "AdminLayout";
+}
+
+<form method="post" action="~/Admin/Home/Eliminar">
+    <input type="hidden" name="Id" value="@Model.Id"/>
+
+    <article class="admin-card">
+        <h2 class="admin-title">Eliminar Especie</h2>
+
+
+        <section style="text-align: center; margin: 2rem 0;">
+            <h3 style="color: #d32f2f; margin-bottom: 1rem;">¿Estás seguro de eliminar esta especie?</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>@Model.Nombre</strong></p>
+            <p style="color: var(--text-color); margin-bottom: 2rem;">Clase: @(Model.NombreClase)</p>
+
+        </section>
+
+        <section class="btn-group">
+            <button class="btn btn-danger">Confirmar Eliminación</button>
+            <a href="~/Admin/Home/Index" class="btn btn-secondary">Cancelar</a>
+        </section>
+    </article>
+</form>
+
+
+

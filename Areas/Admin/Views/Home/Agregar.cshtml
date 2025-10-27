@@ -1,0 +1,65 @@
+﻿@model Unidad_3___Actividad.Areas.Admin.Models.AgregarAdminViewModel
+
+@inject Unidad_3___Actividad.Services.ClasesService ClasesService
+
+@{
+    Layout = "AdminLayout";
+}
+
+
+<main class="admin-main">
+    <article class="admin-card">
+        <h2 class="admin-title">Agregar Nueva Especie</h2>
+
+        <form method="post" action="~/Admin/Home/Agregar" class="admin-form" enctype="multipart/form-data">
+
+            <section class="form-group">
+                <label for="especie" class="form-label">Nombre de la Especie</label>
+                <input type="text" name="Especie" value="@(Model.Especie)" id="especie" class="form-input" placeholder="Ej: Águila Real" required>
+            </section>
+
+            <section class="form-group">
+                <label for="clase" class="form-label">Clase</label>
+                <select id="clase" name="IdClase" class="form-select" required>
+                    <option value="">Seleccionar clase...</option>
+                    @foreach (var clase in ClasesService.GetNombreClases())
+                    {
+                        <option value="@clase">@clase</option>
+                    }
+                </select>
+            </section>
+
+            <section class="form-group">
+                <label for="habitat" class="form-label">Hábitat</label>
+                <input type="text" id="habitat" name="Habitat" value="@(Model.Habitat)" class="form-input" placeholder="Ej: Montañas, Bosques, Lagos..." required>
+            </section>
+
+            <section class="form-group">
+                <label for="peso" class="form-label">Peso (kg)</label>
+                <input type="number" id="peso" name="Peso" value="@(Model.Peso)" class="form-input" step="0.01" placeholder="Ej: 6.50" required>
+            </section>
+
+            <section class="form-group">
+                <label for="tamaño" class="form-label">Tamaño (cm)</label>
+                <input type="number" id="tamaño" name="Tamaño" value="@(Model.Tamaño)" class="form-input" placeholder="Ej: 95" required>
+            </section>
+
+            <section class="form-group">
+                <label for="imagen" class="form-label">Imagen</label>
+                <input type="file" id="imagen" name="Imagen" class="form-file" accept="image/jpeg, image/png">
+            </section>
+
+            <section class="form-group">
+                <label for="observaciones" class="form-label">Observaciones</label>
+                <textarea id="observaciones" name="Observaciones" class="form-textarea" placeholder="Descripción y características de la especie...">@Model.Observaciones</textarea>
+            </section>
+
+            <section class="btn-group">
+                <button type="submit" class="btn btn-success">Guardar Especie</button>
+                <a href="~/Admin/Home/Index" class="btn btn-secondary">Cancelar</a>
+            </section>
+
+        </form>
+
+    </article>
+</main>

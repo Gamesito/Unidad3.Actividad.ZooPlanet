@@ -1,0 +1,31 @@
+﻿@inject Unidad_3___Actividad.Services.ClasesService ClasesService
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZooPlanet - Página Principal</title>
+    <link href="~/StyleSheet.css" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <h1 class="logo"><a href="~/Usuario/Home/Index"><b>Zoo</b>Planet</a></h1>
+            <nav>
+                <ul>
+                    <li><a href="~/Usuario/Home/Index">Home</a></li>
+                    <li>
+                        <a href="#">Clasificación</a>
+                        <ul>
+                            @foreach (var clase in ClasesService.GetNombreClases())
+                            {
+                                <li><a href="~/Usuario/Home/Clases/@clase">@clase</a></li>
+                            }
+                        </ul>
+                    </li>
+                    @RenderSection("Encabezado", false)
+                </ul>
+            </nav>
+        </div>
+    </header>
+    @RenderBody()
+</body>
